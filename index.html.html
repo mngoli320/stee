@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Steward Counselling Centre and Training Institute | Nairobi, Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2d6a4f;
+    --green-light: #40916c;
+    --green-pale: #d8f3dc;
+    --gold: #b5935a;
+    --dark: #1a2623;
+    --text: #2c3e35;
+    --muted: #6b7c74;
+    --bg: #f9f6f1;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid #e0ddd8;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; letter-spacing: 1px;
+  }
+  .nav-logo .logo-text { line-height: 1.2; }
+  .nav-logo .logo-text span {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--green); letter-spacing: 1px; text-transform: uppercase;
+  }
+  .nav-logo .logo-text small {
+    font-size: 10px; color: var(--muted); letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13.5px;
+    font-weight: 500; letter-spacing: 0.3px;
+    padding-bottom: 2px; border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-links a:hover { color: var(--green); border-color: var(--green); }
+  .nav-donate {
+    background: var(--green); color: #fff !important;
+    padding: 8px 18px; border-radius: 4px;
+    border-bottom: none !important;
+    transition: background .2s !important;
+  }
+  .nav-donate:hover { background: var(--green-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(160deg, #0e2e22 0%, #1a4a35 50%, #2d6a4f 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 5%;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: .4;
+  }
+  .hero-content { position: relative; max-width: 760px; }
+  .hero-badge {
+    display: inline-block; background: rgba(181,147,90,.2);
+    color: var(--gold); border: 1px solid rgba(181,147,90,.4);
+    padding: 6px 18px; border-radius: 100px; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 300; color: #fff; line-height: 1.2; margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,.75);
+    max-width: 520px; margin: 0 auto 40px; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    padding: 13px 30px; border-radius: 4px; font-size: 14px;
+    font-weight: 500; letter-spacing: 0.5px; transition: all .25s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--gold); color: #fff; }
+  .btn-primary:hover { background: #c9a06a; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+  .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400; color: var(--dark); line-height: 1.2; margin-bottom: 20px;
+  }
+  .section-sub { color: var(--muted); max-width: 580px; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .about-image-wrap { position: relative; }
+  .about-image-wrap .img-main {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2d6a4f22, #40916c44);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .img-placeholder {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .img-placeholder svg { width: 80px; opacity: .35; }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--green); color: #fff; border-radius: 8px;
+    padding: 20px 24px; text-align: center; min-width: 140px;
+  }
+  .about-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; line-height: 1;
+  }
+  .about-badge .label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; }
+  .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 16px; }
+  .social-row { display: flex; gap: 14px; margin-top: 28px; }
+  .social-row a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: all .2s;
+  }
+  .social-row a:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--bg); }
+  .services-header { text-align: center; margin-bottom: 60px; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .service-card {
+    background: var(--white); border-radius: 10px; padding: 36px 28px;
+    border: 1px solid #eee; position: relative;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .service-card:hover { box-shadow: 0 16px 40px rgba(45,106,79,.1); transform: translateY(-4px); }
+  .service-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--green-pale); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 600; color: var(--dark); margin-bottom: 12px;
+  }
+  .service-card p { color: var(--muted); font-size: 14.5px; font-weight: 300; line-height: 1.7; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px; color: var(--green); text-decoration: none;
+    font-size: 13.5px; font-weight: 500; letter-spacing: .3px;
+    transition: gap .2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── LOBBYING ── */
+  .lobbying {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d6a4f 100%);
+    color: #fff;
+  }
+  .lobbying-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+  .lobbying .section-title { color: #fff; }
+  .lobbying .section-sub { color: rgba(255,255,255,.65); }
+  .lobbying-list { list-style: none; margin-top: 28px; }
+  .lobbying-list li {
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1);
+    color: rgba(255,255,255,.8); font-weight: 300; font-size: 15px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .lobbying-list li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .wellness-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px; padding: 32px;
+  }
+  .wellness-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .wellness-items { list-style: none; }
+  .wellness-items li {
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    color: rgba(255,255,255,.75); font-size: 14.5px; font-weight: 300;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .wellness-items li:last-child { border-bottom: none; }
+  .wellness-items li::before {
+    content: '✓'; color: var(--gold); font-weight: 700; font-size: 12px;
+  }
+  .lobbying .btn-primary { margin-top: 30px; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial { background: var(--white); text-align: center; }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif; font-size: 6rem;
+    color: var(--green-pale); line-height: .5; margin-bottom: 24px;
+    display: block;
+  }
+  .testimonial blockquote {
+    max-width: 720px; margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+    font-weight: 400; font-style: italic; color: var(--dark); line-height: 1.7;
+  }
+  .testimonial cite {
+    display: block; margin-top: 28px; font-style: normal;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h2 { margin-bottom: 28px; }
+  .contact-detail {
+    display: flex; gap: 14px; margin-bottom: 22px; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 8px;
+    background: var(--green-pale); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-detail h4 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .contact-detail p, .contact-detail a {
+    color: var(--text); text-decoration: none; font-weight: 400; font-size: 15px;
+  }
+  .contact-detail a:hover { color: var(--green); }
+  .contact-form-wrap { background: var(--white); border-radius: 10px; padding: 40px; border: 1px solid #eee; }
+  .contact-form-wrap h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    margin-bottom: 24px; color: var(--dark);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12.5px; letter-spacing: .5px; font-weight: 600; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1.5px solid #e0ddd8;
+    border-radius: 6px; font-family: 'Jost', sans-serif; font-size: 15px;
+    color: var(--text); background: var(--bg);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--green); }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .form-submit {
+    width: 100%; background: var(--green); color: #fff;
+    padding: 14px; border: none; border-radius: 6px; font-family: 'Jost', sans-serif;
+    font-size: 15px; font-weight: 500; letter-spacing: .5px; cursor: pointer;
+    transition: background .2s;
+  }
+  .form-submit:hover { background: var(--green-light); }
+  #form-thanks { display: none; text-align: center; padding: 30px; color: var(--green); font-weight: 600; font-size: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.6);
+    text-align: center; padding: 32px 5%;
+    font-size: 13px;
+  }
+  footer span { color: rgba(255,255,255,.35); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid, .lobbying-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-badge { position: static; margin-top: 20px; display: inline-block; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .about-image-wrap { margin-bottom: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">S</div>
+    <div class="logo-text">
+      <span>Steward Centre</span>
+      <small>Counselling & Training Institute</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Home</a></li>
+    <li><a href="#services">Courses</a></li>
+    <li><a href="#services">Our Branches</a></li>
+    <li><a href="#services">Gallery</a></li>
+    <li><a href="#services">Board & Staff</a></li>
+    <li><a href="mailto:mngolicrypt@gmail.com?subject=I%20WANT%20TO%20DONATE%20TO%20YOUR%20PROGRAMES" class="btn-donate nav-donate">Donate Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Est. for over 30 years · Nairobi, Kenya</div>
+    <h1>Your Partner in <em>Counselling,</em><br>Training, and Community Support</h1>
+    <p>Helping You Heal, Grow, and Thrive. Guided by our name Steward — meaning peace.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/254792412917" class="btn btn-primary" target="_blank">Book a Session</a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <div class="img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="14" stroke="#2d6a4f" stroke-width="2.5"/>
+          <path d="M12 68c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <div class="num">30+</div>
+        <div class="label">Years of Service</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Steward Counselling Centre &amp; Training Institute</h2>
+      <p>Steward Counselling &amp; Training Centre is a trusted institution dedicated to promoting mental health and emotional well‑being.</p>
+      <p>For over 30 years, we have offered professional counselling services, accredited training programs, and community initiatives that empower individuals, families, and organizations.</p>
+      <p>Guided by our name <em>Steward</em> — meaning <em>peace</em> — we provide holistic, culturally sensitive support that helps people heal, grow, and thrive.</p>
+      <div class="social-row">
+        <!-- Facebook homepage -->
+        <a href="https://www.facebook.com" target="_blank" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- X / Twitter homepage -->
+        <a href="https://x.com" target="_blank" title="Twitter/X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- LinkedIn homepage -->
+        <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <!-- Instagram homepage -->
+        <a href="https://www.instagram.com" target="_blank" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Comprehensive mental health, training, and community support programs designed for you.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">1</div>
+      <h3>Professional Counselling Services</h3>
+      <p>Individual Therapy, Family and Marriage Counselling, Trauma Support, Grief Management, and Mental Health Interventions.</p>
+      <a href="https://wa.me/254792412917" class="service-link" target="_blank">Talk to Us →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">2</div>
+      <h3>Training &amp; Capacity Building</h3>
+      <p>Diploma, Certificate, and Short Courses in Counselling Psychology, Social Work, and Community Development for Professionals and Organizations.</p>
+      <a href="https://wa.me/254792412917" class="service-link" target="_blank">Talk to Us →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">3</div>
+      <h3>Corporate Wellness Programs</h3>
+      <p>Employee assistance programs, stress management workshops, and workplace mental health initiatives for companies and institutions.</p>
+      <a href="https://wa.me/254792412917" class="service-link" target="_blank">Talk to Us →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">4</div>
+      <h3>Community Outreach &amp; Support</h3>
+      <p>Grassroots Counselling Initiatives, Psychosocial Support for Vulnerable Groups, and Community Education Sessions Promoting Mental Well‑Being.</p>
+      <a href="https://wa.me/254792412917" class="service-link" target="_blank">Talk to Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBYING -->
+<section class="lobbying">
+  <div class="lobbying-grid">
+    <div>
+      <div class="section-label">Advocacy</div>
+      <h2 class="section-title">Lobbying &amp; Advocacy</h2>
+      <p class="section-sub">Championing mental health awareness and support at every level — from communities to policy.</p>
+      <ul class="lobbying-list">
+        <li>Capacity Building for Care Providers</li>
+        <li>Community Mobile Trauma Response (CMTR)</li>
+        <li>Lobbying &amp; Advocacy for Psychological Support Programs</li>
+      </ul>
+      <a href="tel:+254792412917" class="btn btn-primary" style="margin-top:32px; display:inline-block;">Book Now</a>
+    </div>
+    <div class="wellness-card">
+      <h3>Psychosocial Employee Wellness Programme</h3>
+      <ul class="wellness-items">
+        <li>Mental Health Support</li>
+        <li>Stress Management &amp; Resilience Building</li>
+        <li>Workplace Culture &amp; Social Support</li>
+        <li>Awareness &amp; Education</li>
+        <li>Work‑Life Balance Initiatives</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <span class="quote-mark">"</span>
+  <blockquote>
+    The Counseling and Psychology Certificate at Steward Counselling Centre was life-changing. Each module reflected parts of my own journey, transforming scars into lessons and theory into healing. The Person-Centered approach shaped me profoundly, teaching me that empathy and presence are powerful gifts. Steward gave me the clarity, courage, and confidence to step into my calling as a Certified Mental Health Coach.
+  </blockquote>
+  <cite>— Lynnett Wanjiku</cite>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label">Reach Us</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Steward Counselling Centre and Training Institute (HQ)<br>Raila Odinga Way, Nairobi Kenya</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:+254792412917">+254 792 412917</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:mngolicrypt@gmail.com">mngolicrypt@gmail.com</a>
+        </div>
+      </div>
+      <!-- Contact Us via WhatsApp button -->
+      <a
+        href="https://wa.me/254792412917?text=Hello%2C%20Steward%20Counselling%20Centre%20%26%20Training%20Institute"
+        target="_blank"
+        class="btn btn-primary"
+        style="display:inline-block; margin-top:10px;"
+      >Contact Us</a>
+      <div class="social-row" style="margin-top:24px;">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/254792412917" target="_blank" title="WhatsApp" style="background:#25d366;border-color:#25d366;color:#fff;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.123 1.522 5.857L0 24l6.335-1.51A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.943 9.943 0 0 1-5.021-1.354l-.36-.214-3.727.888.94-3.638-.234-.374A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+        <!-- Facebook homepage -->
+        <a href="https://www.facebook.com" target="_blank" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- X / Twitter homepage -->
+        <a href="https://x.com" target="_blank" title="Twitter/X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- LinkedIn homepage -->
+        <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <!-- Instagram homepage -->
+        <a href="https://www.instagram.com" target="_blank" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send a Message</h3>
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Jane"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Wanjiku"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="jane@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message</button>
+      </div>
+      <div id="form-thanks">Thanks for Choosing Us 🌿<br><small style="font-weight:300;color:#6b7c74;">We'll be in touch soon.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Copyright &copy; 2025 Steward Counselling Centre &amp; Training Institute <span>· All Rights Reserved</span></p>
+</footer>
+
+<script>
+  function submitForm() {
+    const f = document.getElementById('fname').value;
+    const e = document.getElementById('email').value;
+    if (!f || !e) { alert('Please fill in at least your name and email.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-thanks').style.display = 'block';
+  }
+</script>
+</body>
+</html>
